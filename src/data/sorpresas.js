@@ -243,4 +243,32 @@ export const sorpresas = [
       ]
     }
   },
+  {
+    fecha: '2026-11-28',
+    tipo: 'rasca',
+    titulo: 'Hay una sorpresa escondida para ti mi amor',
+    mensaje: 'Has llegado a otro pedacito de nuestro camino, gracias por acompañarme con tu cariño, tu paciencia y esa sonrisa que hace especiales incluso los días más simples, te amo con todo mi ser, y agradezco que seas la persona que eres, te amo muchisimo',
+    extra: { premio: '🎟️ Cupón: 1 abrazo largo sin soltarme' }
+  },
+  {
+    fecha: '2026-11-29',
+    tipo: 'memoria',
+    titulo: 'Encuentra las parejas y descubre lo que mi corazón guarda',
+    mensaje: 'Igual que estas parejas, todo en nosotros encaja de una forma hermosa. Me encanta nuestra historia y quiero seguir encontrando nuevos recuerdos a tu lado.',
+    extra: { emojis: ['💖', '🌹', '🌙', '🦋', '🍓', '✨', '💍', '🏡'] }
+  },
+  {
+    fecha: '2026-11-30',
+    tipo: 'constelacion',
+    titulo: 'Une las estrellas y lee lo que el cielo quiere decirte',
+    mensaje: 'El cielo tiene muchas estrellas, pero ninguna brilla más que tus ojos para mí. Gracias por ser mi tranquilidad, mi alegría y el amor que quiero cuidar siempre.',
+    extra: { estrellas: 18 }
+  },
+  {
+    fecha: '2026-12-01',
+    tipo: 'carta',
+    titulo: 'Una carta para comenzar diciembre contigo',
+    mensaje: 'Mi amor, diciembre llegó y yo solo quiero vivirlo a tu lado. Que este mes esté lleno de abrazos, risas, sueños cumplidos y momentos que podamos guardar para siempre en el corazón.',
+    extra: { firma: 'Con todo mi amor, tu novio 💌. Feliz mes de diciembre, mi Isabella.' }
+  },
 ] 
