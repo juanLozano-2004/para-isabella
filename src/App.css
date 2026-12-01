@@ -76,6 +76,8 @@ canvas.fondo { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
 @keyframes aparecer { from { opacity: 0; transform: translateY(12px) rotateX(50deg); } }
 .celda .numero { font-size: 0.95rem; }
 .celda .icono { font-size: 1.15rem; }
+.iconos-doble { display: flex; align-items: center; justify-content: center; gap: 1px; }
+.iconos-doble .segundo { font-size: 0.85rem; transform: translateY(3px); }
 .celda:disabled { cursor: default; }
 
 .celda.con-sorpresa {
@@ -128,6 +130,19 @@ canvas.fondo { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
 .modal-titulo {
   font-family: 'Dancing Script', cursive; font-size: 2.1rem;
   color: var(--rosa-claro); margin-bottom: 10px;
+}
+.selector-sorpresas {
+  display: flex; justify-content: center; gap: 8px;
+  margin: 8px 0 12px;
+}
+.selector-sorpresas button {
+  border: 1px solid var(--borde); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06); color: var(--texto);
+  padding: 7px 14px; cursor: pointer; font-family: inherit;
+}
+.selector-sorpresas button.activa {
+  background: var(--rosa); border-color: var(--rosa-claro);
+  box-shadow: 0 0 18px rgba(255, 111, 174, 0.45);
 }
 .instruccion { opacity: 0.85; margin-bottom: 14px; }
 .pista { color: var(--oro); margin-bottom: 14px; font-size: 0.95rem; }

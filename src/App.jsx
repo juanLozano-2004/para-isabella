@@ -13,13 +13,17 @@ export default function App() {
       <main className="contenedor">
         <header className="cabecera">
           <h1 className="titulo-brillo">Para Isabella</h1>
-          <p className="subtitulo">Cada día una sorpresa nueva, solo para ti ✨</p>
+          <p className="subtitulo">Dos sorpresas cada día en diciembre, solo para ti ✨</p>
         </header>
         <Calendario sorpresas={sorpresas} onAbrir={setAbierta} />
         <p className="pie">Hecho con todo mi amor 💖</p>
       </main>
       {abierta && (
-        <ModalSorpresa sorpresa={abierta} onCerrar={() => setAbierta(null)} />
+        <ModalSorpresa
+          key={abierta[0]?.fecha || abierta.fecha}
+          sorpresa={abierta}
+          onCerrar={() => setAbierta(null)}
+        />
       )}
     </>
   )

@@ -19,10 +19,14 @@ const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio',
         try { return JSON.parse(localStorage.getItem('vistas')) || [] } catch { return [] }
     })
 
-    const mapa = useMemo(
-        () => Object.fromEntries(sorpresas.map((s) => [s.fecha, s])),
-        [sorpresas]
-    )
+    const mapa = useMemo(() => {
+        const resultado = {}
+        sorpresas.forEach((s) => {
+        if (!resultado[s.fecha]) resultado[s.fecha] = []
+        resultado[s.fecha].push(s)
+        })
+        return resultado
+    }, [sorpresas])
 
     const offset = (new Date(ref.y, ref.m, 1).getDay() + 6) % 7
     const diasMes = new Date(ref.y, ref.m + 1, 0).getDate()
@@ -34,13 +38,14 @@ const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio',
         return { y: d.getFullYear(), m: d.getMonth() }
         })
 
-    const abrir = (s) => {
-        if (!vistas.includes(s.fecha)) {
-        const n = [...vistas, s.fecha]
+    const abrir = (lista) => {
+        const fecha = lista[0].fecha
+        if (!vistas.includes(fecha)) {
+        const n = [...vistas, fecha]
         setVistas(n)
         try { localStorage.setItem('vistas', JSON.stringify(n)) } catch {}
         }
-        onAbrir(s)
+        onAbrir(lista)
     }
 
     return (
@@ -57,7 +62,8 @@ const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio',
             {celdas.map((dia, i) => {
             if (!dia) return <div key={'v' + i} />
             const iso = aISO(ref.y, ref.m, dia)
-            const s = mapa[iso]
+            const lista = mapa[iso]
+            const s = lista?.[0]
             const bloqueada = iso > hoy
             const clases = [
                 'celda',
@@ -73,11 +79,16 @@ const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio',
                 className={clases}
                 style={{ '--i': i }}
                 disabled={!s || bloqueada}
-                onClick={() => abrir(s)}
+                onClick={() => abrir(lista)}
                 title={s && bloqueada ? `Faltan ${diasEntre(hoy, iso)} días 💭` : ''}
                 >
                 <span className="numero">{dia}</span>
-                {s && <span className="icono">{bloqueada ? '🔒' : ICONOS[s.tipo]}</span>}
+                {s && (
+                <span className="iconos-doble">
+                    <span className="icono">{bloqueada ? '🔒' : ICONOS[s.tipo]}</span>
+                    {lista.length > 1 && <span className="icono segundo">{bloqueada ? '🔒' : ICONOS[lista[1].tipo]}</span>}
+                </span>
+                )}
                 </button>
             )
             })}

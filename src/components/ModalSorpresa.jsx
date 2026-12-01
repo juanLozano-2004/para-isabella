@@ -70,7 +70,10 @@ function Lluvia() {
 }
 
 export default function ModalSorpresa({ sorpresa, onCerrar }) {
-  const Juego = JUEGOS[sorpresa.tipo] || Carta
+  const lista = Array.isArray(sorpresa) ? sorpresa : [sorpresa]
+  const [indice, setIndice] = useState(0)
+  const activa = lista[indice] || lista[0]
+  const Juego = JUEGOS[activa.tipo] || Carta
   const [ganado, setGanado] = useState(false)
 
   useEffect(() => {
@@ -83,9 +86,25 @@ export default function ModalSorpresa({ sorpresa, onCerrar }) {
     <div className="modal-fondo" onClick={onCerrar}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <button className="cerrar" onClick={onCerrar} aria-label="Cerrar">×</button>
-        <h2 className="modal-titulo">{sorpresa.titulo}</h2>
-        <Juego sorpresa={sorpresa} onGanar={() => setGanado(true)} />
-        {ganado && <MensajeFinal texto={sorpresa.mensaje} />}
+        {lista.length > 1 && (
+          <div className="selector-sorpresas" aria-label="Elegir sorpresa">
+            {lista.map((item, i) => (
+              <button
+                key={item.fecha + item.titulo}
+                className={i === indice ? 'activa' : ''}
+                onClick={() => {
+                  setIndice(i)
+                  setGanado(false)
+                }}
+              >
+                Sorpresa {i + 1}
+              </button>
+            ))}
+          </div>
+        )}
+        <h2 className="modal-titulo">{activa.titulo}</h2>
+        <Juego key={activa.fecha + activa.titulo} sorpresa={activa} onGanar={() => setGanado(true)} />
+        {ganado && <MensajeFinal texto={activa.mensaje} />}
       </div>
       {ganado && <Lluvia />}
     </div>
