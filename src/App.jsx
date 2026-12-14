@@ -13,7 +13,7 @@ export default function App() {
       <main className="contenedor">
         <header className="cabecera">
           <h1 className="titulo-brillo">Para Isabella</h1>
-          <p className="subtitulo">Dos sorpresas cada día en diciembre, solo para ti ✨</p>
+          <p className="subtitulo">Dos sorpresas cada día, solo para ti ✨</p>
         </header>
         <Calendario sorpresas={sorpresas} onAbrir={setAbierta} />
         <p className="pie">Hecho con todo mi amor 💖</p>

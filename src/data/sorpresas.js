@@ -2,5 +2,11 @@
 import { sorpresasOctubreNoviembre } from './sorpresasOctubreNoviembre'
 import { sorpresasDiciembre } from './sorpresasDiciembre'
 import { sorpresasEnero } from './sorpresasEnero'
+import { sorpresasFebrero } from './sorpresasFebrero'
 
-export const sorpresas = [...sorpresasOctubreNoviembre, ...sorpresasDiciembre, ...sorpresasEnero]
+export const sorpresas = [
+    ...sorpresasOctubreNoviembre,
+    ...sorpresasDiciembre,
+    ...sorpresasEnero,
+    ...sorpresasFebrero
+]
